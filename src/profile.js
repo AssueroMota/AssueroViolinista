@@ -45,6 +45,13 @@ export const profile = {
   ],
   performances: [
     {
+      title: 'A Bênção',
+      showLast: true,
+      category: 'cerimonia',
+      video: 'cerimonia-a-bencao.mp4',
+      poster: 'cerimonia-a-bencao.jpg',
+    },
+    {
       title: 'Tema de Aladdin',
       showLast: true,
       category: 'cerimonia',
