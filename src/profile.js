@@ -1,7 +1,7 @@
 export const performanceCategories = [
   { id: 'cerimonia', title: 'Cerimônia', covers: ['casamento.webp', 'apresentacao-cerimonia.webp', 'evento-batizado.jpg'] },
   { id: 'recepcao', title: 'Recepção', covers: ['recepcao.webp', 'evento-restaurante.jpg', 'apresentacao-jantar.webp', 'corporativo.webp'] },
-  { id: 'orquestra', title: 'Orquestra e quinteto', covers: ['apresentacao-gala.webp', 'corporativo.webp'] },
+  { id: 'orquestra', title: 'Orquestra Grupo', covers: ['apresentacao-gala.webp', 'corporativo.webp'] },
 ];
 
 export const profile = {
@@ -16,7 +16,10 @@ export const profile = {
   heroPhoto: 'assuero-capa-violino-estudio.jpg',
   gallery: [
     { image: 'orquestra-no-palco.jpg', alt: 'Orquestra tocando sob a regência de um maestro' },
+    { image: 'musicos-no-camarim.jpg', alt: 'Músicos em traje preto posando com seus instrumentos no camarim', position: 'center 30%' },
+    { image: 'violinistas-no-palco.jpg', alt: 'Violinistas em traje preto no palco, sob cortinas vermelhas', position: 'center 70%' },
     { image: 'assuero-trio-teclado-violino.jpg', alt: 'Assuero com o violino e dois colegas ao lado de um teclado', position: 'center 28%' },
+    { image: 'assuero-violino-teclado-bateria.jpg', alt: 'Assuero toca violino com um tecladista e um baterista ao ar livre', position: 'center 26%' },
     { image: 'violino-no-bistro-cabus.jpg', video: 'violino-no-bistro-cabus-trecho.mp4', alt: 'Assuero tocando violino em um restaurante', position: '50% 35%' },
     { image: 'colegas-grupo-de-cordas.jpg', alt: 'Assuero e colegas posando com seus instrumentos de cordas', position: 'center top' },
     { image: 'assuero-violino-ao-sol.jpg', alt: 'Assuero de camisa branca tocando violino ao ar livre', position: '50% 65%' },
@@ -93,6 +96,13 @@ export const profile = {
       video: 'CWV1NINg6Kb.mp4',
       poster: 'CWV1NINg6Kb.jpg',
       url: 'https://www.instagram.com/p/CWV1NINg6Kb/',
+    },
+    {
+      title: 'Violino e teclado',
+      showLast: true,
+      category: 'orquestra',
+      video: 'orquestra-violino-e-teclado.mp4',
+      poster: 'orquestra-violino-e-teclado.jpg',
     },
     {
       title: 'Titanium — David Guetta',
