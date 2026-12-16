@@ -20,6 +20,8 @@ export const profile = {
     { image: 'violinistas-no-palco.jpg', alt: 'Violinistas em traje preto no palco, sob cortinas vermelhas', position: 'center 70%' },
     { image: 'assuero-trio-teclado-violino.jpg', alt: 'Assuero com o violino e dois colegas ao lado de um teclado', position: 'center 28%' },
     { image: 'assuero-violino-teclado-bateria.jpg', alt: 'Assuero toca violino com um tecladista e um baterista ao ar livre', position: 'center 26%' },
+    { image: 'cerimonia-dezembro-01.jpg', video: 'cerimonia-dezembro-01.mp4', alt: 'Assuero toca violino ao lado de um violonista na cerimônia', position: 'center 23%' },
+    { image: 'cerimonia-dezembro-02.jpg', video: 'cerimonia-dezembro-02.mp4', alt: 'Assuero toca violino de terno durante a cerimônia', position: 'center 36%' },
     { image: 'violino-no-bistro-cabus.jpg', video: 'violino-no-bistro-cabus-trecho.mp4', alt: 'Assuero tocando violino em um restaurante', position: '50% 35%' },
     { image: 'colegas-grupo-de-cordas.jpg', alt: 'Assuero e colegas posando com seus instrumentos de cordas', position: 'center top' },
     { image: 'assuero-violino-ao-sol.jpg', alt: 'Assuero de camisa branca tocando violino ao ar livre', position: '50% 65%' },
@@ -90,7 +92,7 @@ export const profile = {
       category: 'cerimonia',
       video: 'cerimonia-dezembro-03.mp4',
       poster: 'cerimonia-dezembro-03.jpg',
-      posterPosition: 'center 48%',
+      posterPosition: 'center 40%',
     },
     {
       title: 'Santo para Sempre — Gabriel Guedes',
