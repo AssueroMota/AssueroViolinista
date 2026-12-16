@@ -48,9 +48,8 @@ export const profile = {
       title: 'Tema de Aladdin',
       showLast: true,
       category: 'cerimonia',
-      video: 'cerimonia-ao-ar-livre-web.mp4',
-      poster: 'cerimonia-ao-ar-livre-capa.jpg',
-      posterPosition: 'center 15%',
+      video: 'cerimonia-aladdin.mp4',
+      poster: 'cerimonia-aladdin.jpg',
     },
     {
       title: 'Violino na igreja',
