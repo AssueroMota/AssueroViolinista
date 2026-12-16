@@ -344,6 +344,7 @@ export function App() {
   const headerRef = useRef(null);
   const menuButtonRef = useRef(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [presentationsOpen, setPresentationsOpen] = useState(true);
   const [openVideoGroups, setOpenVideoGroups] = useState({});
   const musicRef = useRef(null);
   const [musicPlaying, setMusicPlaying] = useState(false);
@@ -480,9 +481,17 @@ export function App() {
 
           <section id="gravacoes" className="videos" aria-labelledby="videos-title">
             <div className="section-heading">
-              <h2 id="videos-title" data-reveal="left">Apresentações</h2>
+              <h2 id="videos-title" data-reveal="left">
+                <span className="performance-title">Apresentações</span>
+                <button type="button" className="performance-toggle presentations-toggle"
+                  aria-expanded={presentationsOpen} aria-controls="performance-groups"
+                  onClick={() => setPresentationsOpen((open) => !open)}>
+                  Apresentações
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7" /></svg>
+                </button>
+              </h2>
             </div>
-            <div className="performance-groups">
+            <div className="performance-groups" id="performance-groups" data-open={presentationsOpen}>
               {performanceCategories.map(({ id, title, covers }) => {
                 const items = performances.filter((performance) => performance.category === id);
                 const placeholders = Array.from({ length: Math.max(0, 5 - items.length) }, (_, index) => ({

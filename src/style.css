@@ -722,6 +722,8 @@ html:has(dialog[open]) { overflow: hidden; }
   }
   .performance-toggle svg { flex: none; }
   .performance-toggle[aria-expanded="true"] svg { rotate: 180deg; }
+  .presentations-toggle { border: 0; padding-inline: 0; }
+  .performance-groups[data-open="false"] { display: none; }
   .performance-group[data-open="false"] > .video-grid { display: none; }
   .performance-group > .video-grid { margin-top: .8rem; }
 }
