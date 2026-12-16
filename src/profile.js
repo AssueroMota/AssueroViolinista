@@ -104,7 +104,7 @@ export const profile = {
       url: 'https://www.instagram.com/p/CVMWb5mD9FF/',
     },
     {
-      title: 'Elvis Presley no violino',
+      title: 'Love Me Tender — Elvis Presley',
       showLast: true,
       category: 'recepcao',
       video: 'recepcao-elvis-presley.mp4',
