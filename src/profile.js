@@ -100,7 +100,7 @@ export const profile = {
   testimonials: [],
   whatsapp: '5581989957462',
   email: 'assueromota@hotmail.com',
-  socials: { Instagram: 'https://www.instagram.com/assuero_mota/', YouTube: '', TikTok: '' },
+  socials: { Instagram: 'https://www.instagram.com/assuero_mota/' },
   resumeUrl: '',
   siteUrl: '',
 };
