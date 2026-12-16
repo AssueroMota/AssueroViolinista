@@ -213,21 +213,12 @@ function StoryPhotoPage({ photos }) {
 function PerformanceCard({ title, video, poster, posterPosition, direction }) {
   return (
     <article className="video-card" data-reveal={direction}>
-      {video ? (
-        <>
-          <button type="button" className="media-preview" aria-label={'Ver vídeo: ' + title}
-            onClick={openVideoDialog}>
-            {poster && <img src={media(poster)} alt="" loading="lazy" style={{ objectPosition: posterPosition }} />}
-            <span className="video-play-icon" aria-hidden="true" />
-          </button>
-          <VideoDialog title={title} video={video} poster={poster} />
-        </>
-      ) : (
-        <div className="media-preview video-placeholder">
-          <img src={media(poster)} alt="" loading="lazy" />
-          <span className="media-overlay">Vídeo em breve</span>
-        </div>
-      )}
+      <button type="button" className="media-preview" aria-label={'Ver vídeo: ' + title}
+        onClick={openVideoDialog}>
+        {poster && <img src={media(poster)} alt="" loading="lazy" style={{ objectPosition: posterPosition }} />}
+        <span className="video-play-icon" aria-hidden="true" />
+      </button>
+      <VideoDialog title={title} video={video} poster={poster} />
       <div>
         <h4>{title}</h4>
       </div>
@@ -490,16 +481,10 @@ export function App() {
               </h2>
             </div>
             <div className="performance-groups" id="performance-groups" data-open={presentationsOpen}>
-              {performanceCategories.map(({ id, title, covers }) => {
-                const items = performances.filter((performance) => performance.category === id);
-                const placeholders = Array.from({ length: Math.max(0, 5 - items.length) }, (_, index) => ({
-                  title,
-                  poster: covers[index % covers.length],
-                }));
-
+              {performanceCategories.map(({ id, title }) => {
+                const items = performances.filter((performance) => performance.category === id && performance.video);
                 const cards = [
                   ...items.filter((performance) => !performance.showLast),
-                  ...placeholders,
                   ...items.filter((performance) => performance.showLast),
                 ];
 

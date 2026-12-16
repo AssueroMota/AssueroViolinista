@@ -1,7 +1,7 @@
 export const performanceCategories = [
-  { id: 'cerimonia', title: 'Cerimônia', covers: ['casamento.webp', 'apresentacao-cerimonia.webp', 'evento-batizado.jpg'] },
-  { id: 'recepcao', title: 'Recepção', covers: ['recepcao.webp', 'evento-restaurante.jpg', 'apresentacao-jantar.webp', 'corporativo.webp'] },
-  { id: 'orquestra', title: 'Orquestra Grupo', covers: ['apresentacao-gala.webp', 'corporativo.webp'] },
+  { id: 'cerimonia', title: 'Cerimônia' },
+  { id: 'recepcao', title: 'Recepção' },
+  { id: 'orquestra', title: 'Orquestra Grupo' },
 ];
 
 export const profile = {

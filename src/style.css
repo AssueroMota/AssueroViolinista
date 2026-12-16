@@ -299,9 +299,7 @@ nav { align-items: center; }
 .performance-group > h3 { margin: 0 0 .8rem; color: var(--accent); font: 600 clamp(1.65rem, 3vw, 2.2rem)/1.1 var(--serif); }
 .video-card h4 { margin: 0; text-align: center; font: 600 clamp(1rem, 1.4vw, 1.25rem)/1.25 var(--serif); }
 .video-card > .media-preview { aspect-ratio: 16 / 9; padding: 0; cursor: pointer; }
-.video-card > .video-placeholder { cursor: default; }
 .video-card .media-preview img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 36%; }
-.video-card .video-placeholder img { object-position: center; }
 .sample-dialog.video-dialog {
   padding: 0;
   border: 0;
@@ -388,9 +386,6 @@ nav { align-items: center; }
 }
 .media-preview:hover .media-overlay,
 .media-preview:focus-visible .media-overlay { opacity: 1; }
-.video-card .media-overlay { opacity: 1; background: #0003; }
-.video-card .media-preview:hover .media-overlay,
-.video-card .media-preview:focus-visible .media-overlay { background: #0009; }
 @media (hover: none) { .media-overlay { opacity: 1; background: #0005; } }
 @media (prefers-reduced-motion: reduce) { .media-overlay { transition: none; } }
 @media (max-width: 750px) {
