@@ -95,7 +95,7 @@ export const profile = {
       url: 'https://www.instagram.com/p/CWV1NINg6Kb/',
     },
     {
-      title: 'Assuero tocando violino',
+      title: 'Titanium — David Guetta',
       showLast: true,
       category: 'recepcao',
       video: 'assuero-cvmwb5md9ff.mp4',
