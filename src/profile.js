@@ -13,7 +13,7 @@ export const profile = {
     { image: 'assuero-no-teatro.jpg', alt: 'Assuero tocando violino no palco de um teatro', position: '44% center' },
     { image: 'CTenfA5rszh-1.jpg', alt: 'Assuero tocando violino ao ar livre, visto de costas', position: '42% center' },
   ],
-  heroPhoto: 'assuero-capa-perfil.jpg',
+  heroPhoto: 'assuero-capa-violino-estudio.jpg',
   gallery: [
     { image: 'orquestra-no-palco.jpg', alt: 'Orquestra tocando sob a regência de um maestro' },
     { image: 'assuero-trio-teclado-violino.jpg', alt: 'Assuero com o violino e dois colegas ao lado de um teclado', position: 'center 28%' },
