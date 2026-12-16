@@ -334,8 +334,17 @@ function BookingDialog({ dialogRef }) {
 export function App() {
   const { name, city, bio, performances, resumeUrl, whatsapp, email } = profile;
   const bookingDialog = useRef(null);
+  const galleryDialog = useRef(null);
+  const [galleryIndex, setGalleryIndex] = useState(0);
+
+  function moveGallery(direction) {
+    setGalleryIndex((index) => (index + direction + gallery.length) % gallery.length);
+  }
   const mainRef = useRef(null);
   const headerRef = useRef(null);
+  const menuButtonRef = useRef(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [openVideoGroups, setOpenVideoGroups] = useState({});
   const musicRef = useRef(null);
   const [musicPlaying, setMusicPlaying] = useState(false);
 
@@ -404,12 +413,18 @@ export function App() {
     form.elements.namedItem('name').focus();
   };
   const gallery = profile.gallery.length ? profile.gallery : galleryExamples;
+  const galleryPhoto = gallery[galleryIndex];
   const questionsLink = 'https://wa.me/' + whatsapp + '?text=' + encodeURIComponent('Olá, Assuero! Tenho uma dúvida sobre violino ao vivo para eventos.');
 
   return (
     <>
-      <header className="header" ref={headerRef}>
-        <a className="wordmark header-brand" href="#inicio" aria-label={name + ' — início'}>
+      <header className="header" ref={headerRef} onKeyDown={(event) => {
+        if (event.key === 'Escape' && menuOpen) {
+          setMenuOpen(false);
+          menuButtonRef.current.focus();
+        }
+      }}>
+        <a className="wordmark header-brand" href="#inicio" aria-label={name + ' — início'} onClick={() => setMenuOpen(false)}>
           <img src={media('assuero-logo.png')} alt="" width="40" height="40" />
           <span className="brand-type" aria-hidden="true">
             {Array.from('ssuero', (letter, index) => (
@@ -417,7 +432,15 @@ export function App() {
             ))}
           </span>
         </a>
-        <nav aria-label="Navegação principal">
+        <button ref={menuButtonRef} className="menu-toggle" type="button"
+          aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}
+          aria-expanded={menuOpen} aria-controls="main-nav" onClick={() => setMenuOpen(!menuOpen)}>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d={menuOpen ? 'M6 6l12 12M18 6L6 18' : 'M4 6h16M4 12h16M4 18h16'} />
+          </svg>
+        </button>
+        <nav id="main-nav" aria-label="Navegação principal" data-open={menuOpen}
+          onClick={(event) => { if (event.target.closest('a')) setMenuOpen(false); }}>
           <a href="#eventos">Eventos</a>
           <a href="#gravacoes">Vídeo</a>
           <a href="#historia">Minha história</a>
@@ -426,7 +449,10 @@ export function App() {
           <a href="#duvidas">Dúvidas</a>
           <a href="#gravacoes">Apresentações</a>
         </nav>
-        <button className="nav-booking" type="button" onClick={showBooking}>Pedir orçamento <span aria-hidden="true">↗</span></button>
+        <button className="nav-booking" type="button" onClick={() => {
+          setMenuOpen(false);
+          showBooking();
+        }}>Pedir orçamento <span aria-hidden="true">↗</span></button>
       </header>
       <main id="inicio" ref={mainRef}
         onPlayCapture={(event) => {
@@ -471,9 +497,17 @@ export function App() {
                 ];
 
                 return (
-                  <section className="performance-group" key={id} aria-labelledby={id + '-title'}>
-                    <h3 id={id + '-title'} data-reveal="left">{title}</h3>
-                    <div className="video-grid">
+                  <section className="performance-group" key={id} aria-labelledby={id + '-title'} data-open={!!openVideoGroups[id]}>
+                    <h3 id={id + '-title'} data-reveal="left">
+                      <span className="performance-title">{title}</span>
+                      <button type="button" className="performance-toggle" aria-expanded={!!openVideoGroups[id]}
+                        aria-controls={id + '-videos'}
+                        onClick={() => setOpenVideoGroups((groups) => ({ ...groups, [id]: !groups[id] }))}>
+                        {title}
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7" /></svg>
+                      </button>
+                    </h3>
+                    <div className="video-grid" id={id + '-videos'}>
                       {cards.map((performance, index) => (
                         <PerformanceCard key={performance.video || performance.url || index}
                           {...performance} direction={index % 2 ? 'right' : 'left'} />
@@ -501,17 +535,16 @@ export function App() {
             </div>
             {profile.socials.Instagram && <a className="gallery-instagram" href={profile.socials.Instagram}><SocialIcon label="Instagram" /> Ver fotos no Instagram <span aria-hidden="true">↗</span></a>}
             <div className="gallery-grid">
-              {gallery.map(({ image, video, alt, adjustTone, position }) => (
+              {gallery.map(({ image, video, alt, adjustTone, position }, index) => (
                 <div className={['gallery-photo', adjustTone && 'gallery-photo-tone', video && 'gallery-photo-with-video'].filter(Boolean).join(' ')} key={image}>
                   <button type="button" className="media-preview" aria-label={'Ver foto: ' + alt}
-                    onClick={(event) => event.currentTarget.nextElementSibling.showModal()}>
+                    onClick={() => {
+                      setGalleryIndex(index);
+                      galleryDialog.current.showModal();
+                    }}>
                     <img src={media(image)} alt={alt} loading="lazy" style={{ objectPosition: position }} />
                     <span className="media-overlay" aria-hidden="true">Ver foto</span>
                   </button>
-                  <dialog className="sample-dialog gallery-dialog" onClick={closeOnBackdrop} aria-label={alt}>
-                    <form method="dialog"><button className="sample-button dialog-close" aria-label="Fechar">×</button></form>
-                    <img src={media(image)} alt={alt} loading="lazy" />
-                  </dialog>
                   {video && (
                     <>
                       <button type="button" className="gallery-video-action" aria-label={'Ver vídeo: ' + alt} onClick={openVideoDialog}><span className="video-play-icon" aria-hidden="true" /></button>
@@ -521,6 +554,24 @@ export function App() {
                 </div>
               ))}
             </div>
+            <dialog ref={galleryDialog} className="sample-dialog gallery-dialog"
+              onClick={closeOnBackdrop} aria-label="Galeria de fotos"
+              onKeyDown={(event) => {
+                if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+                event.preventDefault();
+                moveGallery(event.key === 'ArrowLeft' ? -1 : 1);
+              }}>
+              <form method="dialog"><button className="sample-button dialog-close" aria-label="Fechar">×</button></form>
+              <div className="gallery-dialog-frame">
+                <button type="button" className="gallery-arrow gallery-arrow-prev" aria-label="Foto anterior" onClick={() => moveGallery(-1)}>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg>
+                </button>
+                <img src={media(galleryPhoto.image)} alt={galleryPhoto.alt} loading="lazy" />
+                <button type="button" className="gallery-arrow gallery-arrow-next" aria-label="Próxima foto" onClick={() => moveGallery(1)}>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
+                </button>
+              </div>
+            </dialog>
           </section>
 
           {profile.testimonials.length > 0 && (
